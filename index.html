@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meniny dnes</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #fff;
+      color: #111;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wrap { max-width: 800px; text-align: center; padding: 20px; }
+    h1 { font-size: clamp(28px, 6vw, 64px); margin-bottom: 1em; font-weight: 700; }
+
+    /* ticker */
+    .ticker-wrap { width: 100%; overflow: hidden; }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      animation: scroll linear infinite;
+      font-size: clamp(32px, 8vw, 96px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ticker-track div { padding-right: 3rem; }
+
+    @keyframes scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    #state {
+      position: fixed; top: 8px; left: 12px;
+      font-size: 12px; color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="title">Načítavam…</h1>
+    <div class="ticker-wrap">
+      <div id="ticker" class="ticker-track">
+        <div id="t1"></div>
+        <div id="t2"></div>
+      </div>
+    </div>
+  </div>
+  <div id="state"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
